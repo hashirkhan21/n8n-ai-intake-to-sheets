@@ -1,0 +1,9 @@
+[
+  { "label": "good sales lead", "body": { "name": "Sara Benali", "email": "Sara.Benali@example.com", "message": "Hi, we need a quote for 200 printed boxes delivered before January 15. Can you call me?" } },
+  { "label": "good support request", "body": { "name": "Omar K.", "email": "omar@example.org", "message": "My order arrived damaged and the tracking page shows an error. What should I do?" } },
+  { "label": "missing email", "body": { "name": "No Email", "message": "I would like to know your prices." } },
+  { "label": "invalid email", "body": { "name": "Bad Email", "email": "bad@email", "message": "Please send me your catalogue." } },
+  { "label": "blank name and short message", "body": { "name": "   ", "email": "x@example.com", "message": "hi" } },
+  { "label": "name sent as an object", "body": { "name": { "first": "A" }, "email": "a@example.com", "message": "Hello there, question about delivery." } },
+  { "label": "empty body", "body": null }
+]

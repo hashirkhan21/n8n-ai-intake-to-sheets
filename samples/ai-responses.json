@@ -1,0 +1,8 @@
+{
+  "good": { "stop_reason": "end_turn", "content": [ { "type": "thinking", "thinking": "" }, { "type": "text", "text": "{\"category\":\"sales_lead\",\"priority\":\"high\",\"summary\":\"Wants a quote for 200 printed boxes before January 15.\",\"language\":\"English\"}" } ] },
+  "unknown_category": { "stop_reason": "end_turn", "content": [ { "type": "text", "text": "{\"category\":\"urgent\",\"priority\":\"high\",\"summary\":\"x\",\"language\":\"english\"}" } ] },
+  "not_json": { "stop_reason": "end_turn", "content": [ { "type": "text", "text": "Sure! Here is the classification: sales lead" } ] },
+  "refusal": { "stop_reason": "refusal", "content": [] },
+  "cut_off": { "stop_reason": "max_tokens", "content": [ { "type": "text", "text": "{\"category\":\"sales_" } ] },
+  "schema_failed": { "stop_reason": "schema_enforcement_failed", "content": [] }
+}

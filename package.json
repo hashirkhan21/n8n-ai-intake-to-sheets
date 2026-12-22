@@ -1,0 +1,12 @@
+{
+  "name": "n8n-ai-intake-to-sheets",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "n8n workflow: webhook intake, AI classification into fixed fields, Google Sheets, with a Needs review tab",
+  "scripts": {
+    "build": "node scripts/build-workflow.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "license": "MIT"
+}

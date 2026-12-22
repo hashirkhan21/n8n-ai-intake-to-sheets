@@ -1,0 +1,11 @@
+[
+  { "label": "good sales lead", "body": { "name": "Sara Benali", "email": "Sara.Benali@example.com", "message": "Hi, we need a quote for 200 printed boxes delivered before January 15. Can you call me?" }, "expect": "Leads" },
+  { "label": "good support request", "body": { "name": "Omar K.", "email": "omar@example.org", "message": "My order arrived damaged and the tracking page shows an error." }, "expect": "Leads" },
+  { "label": "missing email", "body": { "name": "No Email", "message": "I would like to know your prices." }, "expect": "Needs review" },
+  { "label": "invalid email", "body": { "name": "Bad Email", "email": "bad@email", "message": "Please send me your catalogue." }, "expect": "Needs review" },
+  { "label": "AI service down (500 on every try)", "body": { "name": "Down Test", "email": "down@example.com", "message": "MOCK_AI_DOWN please classify" }, "expect": "Needs review" },
+  { "label": "AI replies with prose, not JSON", "body": { "name": "Prose Test", "email": "prose@example.com", "message": "MOCK_NOT_JSON please classify" }, "expect": "Needs review" },
+  { "label": "AI picks a category outside the list", "body": { "name": "Category Test", "email": "cat@example.com", "message": "MOCK_BAD_CATEGORY please classify" }, "expect": "Needs review" },
+  { "label": "AI declines", "body": { "name": "Refusal Test", "email": "refusal@example.com", "message": "MOCK_REFUSAL please classify" }, "expect": "Needs review" },
+  { "label": "good entry after the failures", "body": { "name": "Last One", "email": "last@example.com", "message": "Can I get pricing for a monthly plan?" }, "expect": "Leads" }
+]
