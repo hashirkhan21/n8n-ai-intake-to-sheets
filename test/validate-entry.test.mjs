@@ -61,3 +61,13 @@ test('the AI request asks for fixed fields and keeps the form data out of the in
   assert.match(req.messages[0].content, /Sara Benali/);
   assert.ok(!req.messages[0].content.includes('example.com'), 'email is not sent to the AI');
 });
+
+test('email check rejects broken domains and forgives a trailing full stop', () => {
+  const run = (email) => runAll('validate-entry.js', [{ body: { name: 'Sara', email, message: 'Need a quote for boxes' } }])[0].json;
+  for (const bad of ['sara@example..com', 'sara@.example.com', 'sara.@example.com', 'sara@example-.com']) {
+    assert.equal(run(bad).valid, false, bad);
+  }
+  const ok = run('Sara@Example.com.');
+  assert.equal(ok.valid, true);
+  assert.equal(ok.entry.email, 'sara@example.com');
+});
