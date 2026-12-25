@@ -71,3 +71,12 @@ test('email check rejects broken domains and forgives a trailing full stop', () 
   assert.equal(ok.valid, true);
   assert.equal(ok.entry.email, 'sara@example.com');
 });
+
+test('field names are matched without regard to case or stray spaces', () => {
+  const [r] = runAll('validate-entry.js', [
+    { body: { Name: 'Sara', 'Email ': 'sara@example.com', MESSAGE: 'Need a quote for boxes', ID: 'f-9' } },
+  ]);
+  assert.equal(r.json.valid, true, r.json.reason);
+  assert.deepEqual(r.json.entry, { name: 'Sara', email: 'sara@example.com', message: 'Need a quote for boxes' });
+  assert.equal(r.json.entry_id, 'f-9');
+});

@@ -21,7 +21,7 @@ flowchart LR
 | Step | What it does |
 |---|---|
 | **Webhook** | `POST /webhook/intake` with a JSON body. |
-| **Validate entry** | Checks the required fields (`name`, `email`, `message` by default), trims them, checks the email format and message length. Bad entries never reach the AI, so they cost nothing. |
+| **Validate entry** | Checks the required fields (`name`, `email`, `message` by default), trims them (field names match in any case, so `Email` works too), checks the email format and message length. Bad entries never reach the AI, so they cost nothing. |
 | **Respond to sender** | Answers at once with `{ received, entry_id, accepted, reason }`, so the sender knows if the entry was rejected and why. |
 | **AI classify** | Sends only the name and message to the AI with your instructions and a fixed output schema: `category`, `priority`, `summary`, `language`. Retries 3 times, 120 s timeout. |
 | **Check AI output** | Accepts the reply only if it finished normally, is valid JSON and every value is one of the allowed ones. |
@@ -59,7 +59,7 @@ The AI step calls the Claude Messages API with `claude-opus-5-6`, low effort and
 ## Tests
 
 ```bash
-npm test                      # 15 unit and structure tests, no n8n needed
+npm test                      # 18 unit and structure tests, no n8n needed
 N8N_BIN=/path/to/n8n ./scripts/run-in-n8n.sh   # end-to-end run in a throwaway self-hosted n8n
 ```
 

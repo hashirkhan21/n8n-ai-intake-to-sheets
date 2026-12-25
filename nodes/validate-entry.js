@@ -36,6 +36,13 @@ function clean(value) {
   return null; // objects and arrays are not accepted as field values
 }
 
+// Forms differ in how they spell field names: "Email", "email " and "EMAIL" all mean email.
+function field(body, name) {
+  if (Object.prototype.hasOwnProperty.call(body, name)) return body[name];
+  const key = Object.keys(body).find((k) => k.trim().toLowerCase() === name);
+  return key === undefined ? undefined : body[key];
+}
+
 function buildAiRequest(entry) {
   return {
     model: MODEL,
@@ -74,7 +81,7 @@ for (let i = 0; i < items.length; i++) {
   const json = items[i].json || {};
   const body = json.body;
   const receivedAt = new Date().toISOString();
-  const entryId = (body && typeof body === 'object' && clean(body.id)) || `${$execution.id}-${i + 1}`;
+  const entryId = (body && typeof body === 'object' && clean(field(body, 'id'))) || `${$execution.id}-${i + 1}`;
   let raw;
   try {
     raw = JSON.stringify(body === undefined ? null : body);
@@ -88,11 +95,11 @@ for (let i = 0; i < items.length; i++) {
   if (!body || typeof body !== 'object' || Array.isArray(body)) {
     problems.push('body is not a JSON object');
   } else {
-    for (const field of REQUIRED_FIELDS) {
-      const value = clean(body[field]);
-      if (value === null) problems.push(`${field} is not text`);
-      else if (value === '') problems.push(`${field} is missing`);
-      else entry[field] = value;
+    for (const name of REQUIRED_FIELDS) {
+      const value = clean(field(body, name));
+      if (value === null) problems.push(`${name} is not text`);
+      else if (value === '') problems.push(`${name} is missing`);
+      else entry[name] = value;
     }
     if (entry.email !== undefined) {
       entry.email = entry.email.toLowerCase().replace(/\.+$/, ''); // "sara@example.com." is a typo, not a new address
