@@ -42,6 +42,13 @@ if (typeof result.summary !== 'string' || result.summary.trim() === '') problems
 if (typeof result.language !== 'string' || result.language.trim() === '') problems.push('language is empty');
 if (problems.length) return fail('AI reply: ' + problems.join('; '));
 
+// Google Sheets runs a cell that starts with = + - or @ as a formula, so a form
+// submission like "=IMPORTXML(...)" could fetch or leak data. A leading ' makes
+// Sheets store it as plain text (the ' itself is not shown).
+function sheetSafe(value) {
+  return typeof value === 'string' && /^[=+\-@\t\r]/.test(value) ? "'" + value : value;
+}
+
 const entry = source.entry;
 return {
   json: {
@@ -51,12 +58,12 @@ return {
     row: {
       'Received at': source.received_at,
       'Entry ID': source.entry_id,
-      Name: entry.name,
-      Email: entry.email,
-      Message: entry.message,
+      Name: sheetSafe(entry.name),
+      Email: sheetSafe(entry.email),
+      Message: sheetSafe(entry.message),
       Category: result.category,
       Priority: result.priority,
-      Summary: result.summary.trim(),
+      Summary: sheetSafe(result.summary.trim()),
       Language: result.language.trim().toLowerCase(),
     },
   },

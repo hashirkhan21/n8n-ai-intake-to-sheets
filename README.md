@@ -33,6 +33,8 @@ Columns written:
 - **Leads:** Received at, Entry ID, Name, Email, Message, Category, Priority, Summary, Language
 - **Needs review:** Received at, Entry ID, Stage, Reason, Raw data
 
+Text that starts with `=`, `+`, `-` or `@` is written with a leading `'`, so Google Sheets stores it as plain text instead of running it as a formula (a form field like `=IMPORTXML(...)` could otherwise fetch or leak sheet data).
+
 ## Set it up
 
 1. In n8n: **Workflows → Import from file** and pick `workflow/ai-intake-to-sheets.json`.
