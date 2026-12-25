@@ -106,8 +106,9 @@ for (let i = 0; i < items.length; i++) {
       if (!EMAIL_RE.test(entry.email)) problems.push('email is not a valid address');
     }
     if (entry.message !== undefined) {
-      if (entry.message.length < MIN_MESSAGE_LENGTH) problems.push('message is too short');
-      if (entry.message.length > MAX_MESSAGE_LENGTH) problems.push(`message is longer than ${MAX_MESSAGE_LENGTH} characters`);
+      const length = [...entry.message].length; // characters, so an emoji counts once, not twice
+      if (length < MIN_MESSAGE_LENGTH) problems.push('message is too short');
+      if (length > MAX_MESSAGE_LENGTH) problems.push(`message is longer than ${MAX_MESSAGE_LENGTH} characters`);
     }
   }
 

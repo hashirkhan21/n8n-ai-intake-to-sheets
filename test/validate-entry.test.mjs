@@ -80,3 +80,10 @@ test('field names are matched without regard to case or stray spaces', () => {
   assert.deepEqual(r.json.entry, { name: 'Sara', email: 'sara@example.com', message: 'Need a quote for boxes' });
   assert.equal(r.json.entry_id, 'f-9');
 });
+
+test('message length counts characters, so emoji are not counted twice', () => {
+  const run = (message) => runAll('validate-entry.js', [{ body: { name: 'Sara', email: 'sara@example.com', message } }])[0].json;
+  assert.equal(run('🙂🙂').reason, 'message is too short');
+  assert.equal(run('😀'.repeat(5000)).valid, true);
+  assert.match(run('😀'.repeat(5001)).reason, /longer than 5000/);
+});

@@ -59,7 +59,7 @@ The AI step calls the Claude Messages API with `claude-opus-5-6`, low effort and
 ## Tests
 
 ```bash
-npm test                      # 18 unit and structure tests, no n8n needed
+npm test                      # 19 unit and structure tests, no n8n needed
 N8N_BIN=/path/to/n8n ./scripts/run-in-n8n.sh   # end-to-end run in a throwaway self-hosted n8n
 ```
 
